@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, AudioLines, Menu, Monitor, Pause, Play, School, X } from 'lucide-react';
+import { courseDetails } from './course-details';
 
 const courses = [
   { name: 'Guitar', slug: 'guitar', category: 'Strings', description: 'Chords, riffs and fingerstyle. Build confidence from your first strum.' },
@@ -33,8 +34,10 @@ export default function Home() {
   const [menu, setMenu] = useState(false);
   const [enrolling, setEnrolling] = useState(false);
   const [course, setCourse] = useState('');
+  const [detail, setDetail] = useState<string | null>(null);
   const [name, setName] = useState('');
   const dialog = useRef<HTMLDialogElement>(null);
+  const detailDialog = useRef<HTMLDialogElement>(null);
   const page = useRef<HTMLElement>(null);
   useEffect(() => {
     const observer = new IntersectionObserver(entries => {
@@ -49,6 +52,10 @@ export default function Home() {
     return () => window.clearInterval(timer);
   }, [playing, enrolling, slide]);
   useEffect(() => {
+    if (detail && !detailDialog.current?.open) detailDialog.current?.showModal();
+    if (!detail && detailDialog.current?.open) detailDialog.current.close();
+  }, [detail]);
+  useEffect(() => {
     if (enrolling && !dialog.current?.open) dialog.current?.showModal();
     if (!enrolling && dialog.current?.open) dialog.current.close();
   }, [enrolling]);
@@ -62,8 +69,9 @@ export default function Home() {
     setPlaying(false);
   }
   function openEnroll(selected = '', option: 'Online' | 'On campus' = mode) {
-    setCourse(selected); setMode(option); setMenu(false); setEnrolling(true);
+    setDetail(null); setCourse(selected); setMode(option); setMenu(false); setEnrolling(true);
   }
+  const detailCourse = courses.find(c => c.slug === detail);
   function sendEnquiry(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const message = `Hello Listen And Learn Music Academy! My name is ${name}. I’m interested in ${course} classes (${mode}). Please share enrolment details.`;
@@ -124,7 +132,7 @@ export default function Home() {
         {courses.map((c, i) => (filter === 'All classes' || filter === c.category) && <article className="course-card" key={c.slug}>
           <div className="course-image"><Image src={'/course-' + c.slug + '.webp'} alt={c.name} fill sizes="(max-width: 600px) 100vw, (max-width: 950px) 50vw, 33vw" /><span className="course-index">0{i + 1}</span></div>
           <div className="course-body"><span className="category">{c.category}</span><h3>{c.name}</h3><p>{c.description}</p>
-            <button onClick={() => openEnroll(c.name)} aria-label={'Enquire about ' + c.name}>Enquire about class <ArrowUpRight size={17} /></button>
+            <button onClick={() => setDetail(c.slug)} aria-label={'View ' + c.name + ' course details'}>View course details <ArrowUpRight size={17} /></button>
           </div>
         </article>)}
       </div>
@@ -150,6 +158,22 @@ export default function Home() {
     <section className="about shell reveal" id="about"><div><div className="eyebrow"><span className="red-line" /> THE ACADEMY</div><h2>Take the next step<span>.</span></h2><p>Ask about exam facilities under Trinity College London and London College of Music.</p></div><button className="primary" onClick={() => openEnroll()}>Enrol for classes <ArrowUpRight size={18} /></button></section>
     <footer><div className="shell footer-inner"><Brand /><a href="tel:+918981112137">Call +91 898 111 2137 <ArrowUpRight size={16} /></a><a href="https://wa.me/918981112137">WhatsApp <ArrowUpRight size={16} /></a></div></footer>
 
+    <dialog className="details-dialog" ref={detailDialog} aria-labelledby="detail-title" onClose={() => setDetail(null)} onClick={e => { if (e.target === e.currentTarget) setDetail(null); }}>
+      {detailCourse && <div className="details-layout">
+        <div className="details-image"><Image src={'/course-' + detailCourse.slug + '.webp'} alt="" fill sizes="(max-width: 600px) 100vw, 620px" />
+          <button className="details-close" onClick={() => setDetail(null)} aria-label="Close course details"><X size={21} /></button>
+        </div>
+        <div className="details-scroll">
+          <div className="eyebrow"><span className="red-line" /> {detailCourse.category} COURSE</div>
+          <h2 id="detail-title">{detailCourse.name}<span>.</span></h2>
+          <p className="details-intro">{courseDetails[detailCourse.slug].intro}</p>
+          {courseDetails[detailCourse.slug].sections.map(section => <section className="detail-section" key={section.title}>
+            <h3>{section.title}</h3><p>{section.text}</p>
+          </section>)}
+        </div>
+        <div className="details-footer"><button className="primary" onClick={() => openEnroll(detailCourse.name)}>Enquire about {detailCourse.name} <ArrowUpRight size={18} /></button></div>
+      </div>}
+    </dialog>
     <dialog ref={dialog} onClose={() => setEnrolling(false)} onClick={e => { if (e.target === e.currentTarget) setEnrolling(false); }}>
       <div className="dialog-content"><button className="close" onClick={() => setEnrolling(false)} aria-label="Close enrolment"><X size={20} /></button>
         <div className="eyebrow"><span className="red-line" /> ENROLMENT</div><h2>Get in touch<span>.</span></h2>
