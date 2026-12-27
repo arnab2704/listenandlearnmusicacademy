@@ -146,6 +146,7 @@ input,select{width:100%;background:#fffdf7;border:1px solid var(--line);border-r
   .hero-content{min-height:590px;justify-content:flex-end;padding:0 0 20px}
   .hero-images{inset:0 0 auto;height:320px}
   .hero-image img{object-position:65% center}
+  .hero-image:first-child img{object-position:right center}
   .hero-overlay{background:linear-gradient(0deg,#111110 0%,#111110 45%,#111110ed 51%,#11111044 66%,transparent 82%)}
   .hero-copy{margin:0 0 18px;max-width:none}
   .eyebrow{font-size:10px;letter-spacing:1.5px}

@@ -25,4 +25,4 @@ Course descriptions, learning options and the WhatsApp number are in `app/page.t
 
 The early-bird offer is displayed as supplied in the poster. Confirm its availability and update or remove it when the promotion ends. The academy section directs visitors to enquire about exam facilities.
 
-Styling and responsive layouts are in `app/globals.css`. The spotlight and class photographs are in `public/spotlight-guitar.webp` and `public/course-*.webp`. The site respects the device's reduced-motion preference.
+Styling and responsive layouts are in `app/globals.css`. The spotlight and class photographs are in `public/spotlight-guitar-studio.webp` and `public/course-*.webp`. The site respects the device's reduced-motion preference.

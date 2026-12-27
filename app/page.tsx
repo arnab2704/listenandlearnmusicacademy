@@ -93,7 +93,7 @@ export default function Home() {
     <section className="hero" aria-label="Music academy introduction">
       <div className="hero-images" aria-hidden="true">
         {courses.map((c, i) => <div key={c.slug} className={'hero-image ' + (i === slide ? 'active' : '')}>
-          <Image src={i === 0 ? '/spotlight-guitar.webp' : '/course-' + c.slug + '.webp'} alt="" fill priority={i === 0} sizes="(max-width: 760px) 100vw, 70vw" />
+          <Image src={i === 0 ? '/spotlight-guitar-studio.webp' : '/course-' + c.slug + '.webp'} alt="" fill priority={i === 0} sizes="(max-width: 760px) 100vw, 70vw" />
         </div>)}
       </div>
       <div className="hero-overlay" />
